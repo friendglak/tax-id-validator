@@ -46,6 +46,24 @@ RSpec.describe "TinValidations", type: :request do
         expect(json["valid"]).to eq(true)
         expect(json["formatted_tin"]).to eq("10 120 000 004")
       end
+
+      it "validates 10000000000 as valid (checksum)" do
+        get "/tin/validate", params: { country: "AU", number: "10000000000" }
+
+        expect(response).to have_http_status(:ok)
+        json = response.parsed_body
+        expect(json["valid"]).to eq(true)
+        expect(json["tin_type"]).to eq("au_abn")
+      end
+
+      it "rejects 10120000005 as invalid (checksum fails)" do
+        get "/tin/validate", params: { country: "AU", number: "10120000005" }
+
+        expect(response).to have_http_status(:ok)
+        json = response.parsed_body
+        expect(json["valid"]).to eq(false)
+        expect(json["errors"]).to include("invalid checksum")
+      end
     end
 
     context "with valid AU ACN" do
