@@ -13,6 +13,7 @@ class TinValidationsController < ApplicationController
       formatted_tin: result[:formatted],
       errors: result[:errors] || []
     }
+    response[:business_registration] = result[:business_registration] if result.key?(:business_registration) && result[:business_registration]
 
     render json: response
   end

@@ -31,3 +31,6 @@
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
+
+# Local study/reference (not for interview submission)
+docs/IMPLEMENTATION_CONTEXT.md
